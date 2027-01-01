@@ -178,7 +178,7 @@ function addToCart(productId, btnEl) {
   showCartToast("Added " + product.name + " to basket");
 }
 
-// Fly/jump product thumbnail into the Basket button
+// Fly/jump product thumbnail into the Basket button using Web Animations API
 function flyToBasket(btnEl, imageSrc) {
   if (!btnEl || !imageSrc) return;
   const card = btnEl.closest(".product-card");
@@ -193,33 +193,46 @@ function flyToBasket(btnEl, imageSrc) {
   const from = sourceImg.getBoundingClientRect();
   const to = target.getBoundingClientRect();
 
+  const size = 84;
+  const startX = from.left + from.width / 2 - size / 2;
+  const startY = from.top + from.height / 2 - size / 2;
+  const endX = to.left + to.width / 2 - size / 2;
+  const endY = to.top + to.height / 2 - size / 2;
+
   const clone = document.createElement("img");
   clone.src = imageSrc;
   clone.className = "flying-item";
-  clone.style.left = from.left + "px";
-  clone.style.top = from.top + "px";
-  clone.style.width = Math.min(from.width, 90) + "px";
-  clone.style.height = Math.min(from.height, 90) + "px";
-  clone.style.transform = "translate(0px, 0px) scale(1)";
-  clone.style.opacity = "1";
+  clone.style.left = startX + "px";
+  clone.style.top = startY + "px";
+  clone.style.width = size + "px";
+  clone.style.height = size + "px";
+  clone.style.transition = "none";
   document.body.appendChild(clone);
 
-  const dx = (to.left + to.width / 2) - (from.left + Math.min(from.width, 90) / 2);
-  const dy = (to.top + to.height / 2) - (from.top + Math.min(from.height, 90) / 2);
+  const dx = endX - startX;
+  const dy = endY - startY;
+  const jumpHeight = Math.min(startY, endY) - 90 - startY;
 
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      clone.style.transform = "translate(" + dx + "px, " + dy + "px) scale(0.25)";
-      clone.style.opacity = "0.2";
+  if (clone.animate) {
+    const anim = clone.animate([
+      { transform: "translate(0px, 0px) scale(1)", opacity: 1, offset: 0 },
+      { transform: "translate(" + (dx * 0.45) + "px, " + (dy * 0.25 + jumpHeight) + "px) scale(1.12)", opacity: 1, offset: 0.35 },
+      { transform: "translate(" + dx + "px, " + dy + "px) scale(0.2)", opacity: 0.25, offset: 1 }
+    ], {
+      duration: 750,
+      easing: "ease-in-out",
+      fill: "forwards"
     });
-  });
 
-  setTimeout(function () {
-    clone.remove();
-    target.classList.remove("basket-bounce");
-    void target.offsetWidth;
-    target.classList.add("basket-bounce");
-  }, 660);
+    anim.onfinish = function () {
+      clone.remove();
+      target.classList.remove("basket-bounce");
+      void target.offsetWidth;
+      target.classList.add("basket-bounce");
+    };
+  } else {
+    setTimeout(function () { clone.remove(); }, 400);
+  }
 }
 
 // Brief toast message when an item is added
