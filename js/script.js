@@ -141,7 +141,7 @@ function showProducts() {
           <div class="product-weight">${p.weight}${p.barcode ? " · #" + p.barcode : ""}</div>
           <div class="product-bottom">
             <span class="price">$${Number(p.price).toFixed(2)}</span>
-            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            <button class="btn" onclick="addToCart(${p.id}, this)">Add to Cart</button>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ function setCategory(category, btn) {
   showProducts();
 }
 
-function addToCart(productId) {
+function addToCart(productId, btnEl) {
   const products = getProducts();
   const product = products.find(function (p) { return p.id === productId; });
   if (!product) return;
@@ -174,7 +174,52 @@ function addToCart(productId) {
 
   saveCart(cart);
   showCart();
+  flyToBasket(btnEl, product.image);
   showCartToast("Added " + product.name + " to basket");
+}
+
+// Fly/jump product thumbnail into the Basket button
+function flyToBasket(btnEl, imageSrc) {
+  if (!btnEl || !imageSrc) return;
+  const card = btnEl.closest(".product-card");
+  const sourceImg = card ? card.querySelector("img") : null;
+  if (!sourceImg) return;
+
+  const fab = document.getElementById("basketFab");
+  const navBasket = document.getElementById("navBasketLink");
+  const target = (fab && !fab.hidden) ? fab : navBasket;
+  if (!target) return;
+
+  const from = sourceImg.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+
+  const clone = document.createElement("img");
+  clone.src = imageSrc;
+  clone.className = "flying-item";
+  clone.style.left = from.left + "px";
+  clone.style.top = from.top + "px";
+  clone.style.width = Math.min(from.width, 90) + "px";
+  clone.style.height = Math.min(from.height, 90) + "px";
+  clone.style.transform = "translate(0px, 0px) scale(1)";
+  clone.style.opacity = "1";
+  document.body.appendChild(clone);
+
+  const dx = (to.left + to.width / 2) - (from.left + Math.min(from.width, 90) / 2);
+  const dy = (to.top + to.height / 2) - (from.top + Math.min(from.height, 90) / 2);
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      clone.style.transform = "translate(" + dx + "px, " + dy + "px) scale(0.25)";
+      clone.style.opacity = "0.2";
+    });
+  });
+
+  setTimeout(function () {
+    clone.remove();
+    target.classList.remove("basket-bounce");
+    void target.offsetWidth;
+    target.classList.add("basket-bounce");
+  }, 660);
 }
 
 // Brief toast message when an item is added
