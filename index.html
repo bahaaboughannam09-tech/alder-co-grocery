@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alder &amp; Co. — Fresh Grocery Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container header-row">
+      <a href="index.html" class="logo">Alder &amp; Co.</a>
+      <nav>
+        <a href="index.html" class="active">Shop</a>
+        <a href="track.html">Track Order</a>
+        <a href="login.html">Login</a>
+        <a href="#cartSection">Cart (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Fresh Groceries, Nuts &amp; Seeds</h1>
+        <p>Simple, quality produce, almonds, walnuts, cashews, seeds, and pantry staples delivered to your door.</p>
+        <a href="#shop" class="btn">Shop Products</a>
+      </div>
+      <img src="photos/grocery-hero.jpg" alt="Fresh organic groceries">
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container section" id="shop">
+    <h2 class="section-title">Our Products</h2>
+
+    <!-- Category Filters & Search -->
+    <div class="controls">
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="setCategory('All', this)">All</button>
+        <button class="filter-btn" onclick="setCategory('Vegetables', this)">Vegetables</button>
+        <button class="filter-btn" onclick="setCategory('Fruits', this)">Fruits</button>
+        <button class="filter-btn" onclick="setCategory('Nuts & Seeds', this)">Nuts &amp; Seeds</button>
+        <button class="filter-btn" onclick="setCategory('Dairy', this)">Dairy</button>
+        <button class="filter-btn" onclick="setCategory('Pantry', this)">Pantry</button>
+      </div>
+      <input type="text" id="searchBox" class="search-input" placeholder="Search products...">
+    </div>
+
+    <!-- Product Grid (filled by js/script.js) -->
+    <div id="productGrid" class="product-grid"></div>
+
+    <!-- Shopping Cart Box -->
+    <section class="cart-box" id="cartSection">
+      <h2 class="section-title">Shopping Cart</h2>
+      <div id="cartItems"></div>
+      <div class="form-group" style="max-width:300px; margin-top:14px;">
+        <label for="checkoutName">Your Name (for order)</label>
+        <input type="text" id="checkoutName" placeholder="e.g. Hannah Miller">
+      </div>
+      <div class="cart-total">
+        <span>Total: <span id="cartTotal">$0.00</span></span>
+        <button class="btn" onclick="checkout()">Place Order</button>
+      </div>
+      <p id="checkoutMsg" class="form-message"></p>
+    </section>
+
+    <!-- About & Contact Section -->
+    <section class="table-box" id="aboutSection" style="margin-top:32px;">
+      <h2>About &amp; Contact</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;">
+        <div>
+          <p style="font-size:14px; color:#5c665f;">Alder &amp; Co. is a neighborhood grocery store offering fresh vegetables, fruits, bulk nuts and seeds, dairy, and pantry essentials with local delivery.</p>
+        </div>
+        <div style="font-size:14px; color:#5c665f;">
+          <p><strong>Hours:</strong> Daily, 8:00 AM – 8:00 PM</p>
+          <p><strong>Email:</strong> hello@alderco.example</p>
+          <p><strong>Location:</strong> Market District</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Alder &amp; Co. Grocery Store — Web Client 1 Project</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

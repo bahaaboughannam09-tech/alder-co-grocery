@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Alder &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-row">
+      <a href="index.html" class="logo">Alder &amp; Co.</a>
+      <nav>
+        <a href="index.html">Shop</a>
+        <a href="track.html">Track Order</a>
+        <a href="login.html" class="active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Split Login / Sign Up Box -->
+  <main class="login-page">
+    <div class="login-box">
+
+      <!-- Left Image Panel -->
+      <div class="login-image">
+        <img src="photos/grocery-hero.jpg" alt="Fresh organic groceries">
+        <div class="login-overlay">
+          <h2>Fresh to Your Door</h2>
+          <p>Order local produce, nuts, seeds, and pantry staples with fast delivery.</p>
+          <ul>
+            <li>- Hand-picked fruits &amp; vegetables</li>
+            <li>- Fresh almonds, walnuts, cashews &amp; seeds</li>
+            <li>- Track your delivery in real time</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="login-form-side">
+        <div class="login-tabs">
+          <button type="button" id="loginTab" class="login-tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" id="signupTab" class="login-tab-btn" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <h1>Welcome Back</h1>
+          <p class="subtitle">Sign in to continue shopping with Alder &amp; Co.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+
+          <div class="remember-row">
+            <label><input type="checkbox"> Remember me</label>
+            <a href="index.html">Continue as guest</a>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;">Sign In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" onsubmit="handleSignup(event)" style="display:none;">
+          <h1>Create Account</h1>
+          <p class="subtitle">Join Alder &amp; Co. for faster checkout and order tracking.</p>
+
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Hannah Miller" required>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Create a password" required>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%; margin-top:4px;">Create Account</button>
+        </form>
+
+        <p id="authMsg" class="form-message"></p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Alder &amp; Co. Grocery Store — Web Client 1 Project</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

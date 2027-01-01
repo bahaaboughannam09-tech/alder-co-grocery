@@ -1,0 +1,17 @@
+# Internal / unused folders
+.taste-skill/
+shots/
+design-system/
+assets/
+.firebase/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies & secrets
+node_modules/
+.env
+.env.*

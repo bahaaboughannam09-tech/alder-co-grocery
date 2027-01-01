@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Alder &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <a href="admin.html" class="logo">Alder &amp; Co.</a>
+      <nav>
+        <button class="sidebar-btn active" onclick="showAdminPage('dashboard', this)">Dashboard</button>
+        <button class="sidebar-btn" onclick="showAdminPage('orders', this)">Orders</button>
+        <button class="sidebar-btn" onclick="showAdminPage('companies', this)">Delivery Companies</button>
+        <button class="sidebar-btn" onclick="showAdminPage('vehicles', this)">Vehicles &amp; Drivers</button>
+        <button class="sidebar-btn" onclick="showAdminPage('products', this)">Products</button>
+      </nav>
+      <a href="index.html" class="sidebar-btn" style="border-top:1px solid rgba(255,255,255,0.2); margin-top:12px;">View Shop ↗</a>
+    </aside>
+
+    <!-- Main Admin Pages -->
+    <main class="admin-main">
+
+      <!-- PAGE 1: DASHBOARD -->
+      <section id="page-dashboard" class="admin-page active">
+        <h1 class="section-title">Dashboard</h1>
+        <div id="adminStats" class="stats-grid"></div>
+
+        <div class="table-box">
+          <h2>Recent Orders</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Company</th>
+                <th>Driver</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ORDERS (Received from Shop -> Assign Company & Driver) -->
+      <section id="page-orders" class="admin-page">
+        <h1 class="section-title">Orders &amp; Dispatch</h1>
+
+        <div class="table-box">
+          <h2>Orders Received from Shop</h2>
+          <p style="font-size:13px; color:#5c665f; margin:-8px 0 14px;">New orders placed on the Shop page appear here automatically. Assign each order to a delivery company and driver.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer &amp; Items</th>
+                <th>Delivery Company</th>
+                <th>Driver / Vehicle</th>
+                <th>ETA</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE 3: DELIVERY COMPANIES -->
+      <section id="page-companies" class="admin-page">
+        <h1 class="section-title">Delivery Companies</h1>
+
+        <div class="table-box">
+          <h2>All Partner Companies (Available Fleet)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Company Name</th>
+                <th>Motorcycles</th>
+                <th>Cars</th>
+                <th>Trucks</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="companiesBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-box">
+          <h2>Add Delivery Company</h2>
+          <form onsubmit="addCompany(event)" class="admin-form-grid">
+            <div class="form-group">
+              <label for="compName">Company Name</label>
+              <input type="text" id="compName" placeholder="e.g. FastDrop Logistics" required>
+            </div>
+            <div class="form-group">
+              <label for="compMotors">Motorcycles</label>
+              <input type="number" id="compMotors" min="0" value="2">
+            </div>
+            <div class="form-group">
+              <label for="compCars">Cars</label>
+              <input type="number" id="compCars" min="0" value="1">
+            </div>
+            <div class="form-group">
+              <label for="compTrucks">Trucks</label>
+              <input type="number" id="compTrucks" min="0" value="1">
+            </div>
+            <div>
+              <button type="submit" class="btn">Add Company</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PAGE 4: VEHICLES & DRIVERS -->
+      <section id="page-vehicles" class="admin-page">
+        <h1 class="section-title">Vehicles &amp; Drivers</h1>
+
+        <div class="table-box">
+          <div class="header-row" style="margin-bottom:12px;">
+            <h2 style="margin:0;">Available Fleet Units</h2>
+            <select id="vehicleTypeFilter" class="search-input" style="width:160px;" onchange="renderVehicles()">
+              <option value="All">All Vehicles</option>
+              <option value="Motorcycle">Motorcycles</option>
+              <option value="Car">Cars</option>
+              <option value="Truck">Trucks</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Company</th>
+                <th>Vehicle Type</th>
+                <th>Driver</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="vehiclesBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-box">
+          <h2>Add Vehicle</h2>
+          <form onsubmit="addVehicle(event)" class="admin-form-grid">
+            <div class="form-group">
+              <label for="vehCompany">Company Name</label>
+              <input type="text" id="vehCompany" placeholder="SwiftFresh Courier" required>
+            </div>
+            <div class="form-group">
+              <label for="vehType">Vehicle Type</label>
+              <select id="vehType">
+                <option value="Motorcycle">Motorcycle</option>
+                <option value="Car">Car</option>
+                <option value="Truck">Truck</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="vehDriver">Driver Name</label>
+              <input type="text" id="vehDriver" placeholder="Driver Name" required>
+            </div>
+            <div>
+              <button type="submit" class="btn">Add Vehicle</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PAGE 5: PRODUCTS -->
+      <section id="page-products" class="admin-page">
+        <h1 class="section-title">Products Inventory</h1>
+
+        <div class="table-box">
+          <h2>Add New Product</h2>
+          <form onsubmit="addProduct(event)" class="admin-form-grid">
+            <div class="form-group">
+              <label for="newName">Product Name</label>
+              <input type="text" id="newName" placeholder="e.g. Raw Almonds" required>
+            </div>
+            <div class="form-group">
+              <label for="newCategory">Category</label>
+              <select id="newCategory">
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Nuts & Seeds">Nuts &amp; Seeds</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Pantry">Pantry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newWeight">Weight / Unit</label>
+              <input type="text" id="newWeight" placeholder="500 g">
+            </div>
+            <div class="form-group">
+              <label for="newPrice">Price ($)</label>
+              <input type="number" step="0.01" id="newPrice" placeholder="5.99" required>
+            </div>
+            <div class="form-group">
+              <label for="newStock">Stock</label>
+              <input type="number" id="newStock" value="20" required>
+            </div>
+            <div class="form-group">
+              <label for="newImage">Photo</label>
+              <select id="newImage">
+                <option value="photos/fresh-crate-tomatoes.jpg">Red Tomatoes</option>
+                <option value="photos/fresh-almonds.jpg">Raw Almonds</option>
+                <option value="photos/fresh-slivered-almonds.jpg">Slivered Almonds</option>
+                <option value="photos/fresh-walnuts.jpg">Walnuts</option>
+                <option value="photos/fresh-cashews.jpg">Cashews</option>
+                <option value="photos/fresh-golden-raisins.jpg">Golden Raisins</option>
+                <option value="photos/fresh-pumpkin-seeds.jpg">Pumpkin Seeds</option>
+                <option value="photos/fresh-squash-seeds.jpg">Squash Seeds</option>
+                <option value="photos/fresh-sunflower-seeds.jpg">Sunflower Seeds</option>
+                <option value="photos/fresh-coated-peanuts.jpg">Coated Peanuts</option>
+                <option value="photos/food-peppers-herbs.jpg">Peppers &amp; Herbs</option>
+                <option value="photos/food-yogurt-figs.jpg">Yogurt &amp; Figs</option>
+                <option value="photos/food-olive-oil.jpg">Olive Oil</option>
+              </select>
+            </div>
+            <div>
+              <button type="submit" class="btn">Add Product</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-box">
+          <h2>All Products</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Weight</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order — Alder &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-row">
+      <a href="index.html" class="logo">Alder &amp; Co.</a>
+      <nav>
+        <a href="index.html">Shop</a>
+        <a href="track.html" class="active">Track Order</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Tracking Section -->
+  <main class="container section">
+    <h1 class="section-title">Track Your Delivery</h1>
+    <p style="color:#5c665f; margin-bottom:16px;">Enter an order number (try <strong>101</strong>, <strong>102</strong>, or <strong>103</strong>) to check your delivery company and status.</p>
+
+    <form onsubmit="trackOrder(event)" style="display:flex; gap:10px; max-width:420px;">
+      <input type="text" id="orderInput" class="search-input" style="flex:1;" placeholder="Order ID (e.g. 101)">
+      <button type="submit" class="btn">Track</button>
+    </form>
+
+    <!-- Status Output -->
+    <div id="trackResult"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Alder &amp; Co. Grocery Store — Web Client 1 Project</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
