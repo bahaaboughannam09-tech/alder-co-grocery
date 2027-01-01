@@ -3,24 +3,27 @@
 // Web Client 1 Project
 // ========================================
 
-// 1. Default Product List (with uploaded photos)
+// 1. Default Product List (with uploaded photos & demo barcodes)
+const BASE_DELIVERY_FEE = 3.99;
+const FREE_DELIVERY_THRESHOLD = 40.00;
+
 const defaultProducts = [
-  { id: 1, name: "Fresh Vine-On Red Tomatoes", category: "Vegetables", weight: "1 kg", price: 4.60, stock: 24, image: "photos/fresh-crate-tomatoes.jpg" },
-  { id: 2, name: "Organic Berry Medley", category: "Fruits", weight: "400 g", price: 4.90, stock: 12, image: "photos/prod-berries.jpg" },
-  { id: 3, name: "Hass Avocados", category: "Fruits", weight: "Pack of 3", price: 3.95, stock: 28, image: "photos/prod-avocado.jpg" },
-  { id: 4, name: "Bell Peppers, Herbs & Garlic", category: "Vegetables", weight: "1 bundle", price: 5.40, stock: 18, image: "photos/food-peppers-herbs.jpg" },
-  { id: 5, name: "Raw Whole Almonds", category: "Nuts & Seeds", weight: "500 g", price: 8.90, stock: 32, image: "photos/fresh-almonds.jpg" },
-  { id: 6, name: "Blanched Slivered Almonds", category: "Nuts & Seeds", weight: "300 g", price: 6.40, stock: 26, image: "photos/fresh-slivered-almonds.jpg" },
-  { id: 7, name: "Shelled Walnut Halves", category: "Nuts & Seeds", weight: "400 g", price: 9.20, stock: 18, image: "photos/fresh-walnuts.jpg" },
-  { id: 8, name: "Raw Cashew Pieces", category: "Nuts & Seeds", weight: "400 g", price: 8.50, stock: 21, image: "photos/fresh-cashews.jpg" },
-  { id: 9, name: "Sun-Dried Golden Raisins", category: "Nuts & Seeds", weight: "500 g", price: 5.80, stock: 29, image: "photos/fresh-golden-raisins.jpg" },
-  { id: 10, name: "Roasted Pumpkin Seeds", category: "Nuts & Seeds", weight: "350 g", price: 4.50, stock: 30, image: "photos/fresh-pumpkin-seeds.jpg" },
-  { id: 11, name: "Golden Roasted Squash Seeds", category: "Nuts & Seeds", weight: "350 g", price: 4.80, stock: 22, image: "photos/fresh-squash-seeds.jpg" },
-  { id: 12, name: "Black Striped Sunflower Seeds", category: "Nuts & Seeds", weight: "400 g", price: 3.90, stock: 38, image: "photos/fresh-sunflower-seeds.jpg" },
-  { id: 13, name: "Crispy Coated Peanuts", category: "Nuts & Seeds", weight: "350 g", price: 4.40, stock: 27, image: "photos/fresh-coated-peanuts.jpg" },
-  { id: 14, name: "Greek Yogurt, Honey & Figs", category: "Dairy", weight: "450 g", price: 6.90, stock: 15, image: "photos/food-yogurt-figs.jpg" },
-  { id: 15, name: "Extra Virgin Olive Oil", category: "Pantry", weight: "500 ml", price: 16.50, stock: 17, image: "photos/food-olive-oil.jpg" },
-  { id: 16, name: "Small-Batch Chili Crisp", category: "Pantry", weight: "220 ml", price: 9.40, stock: 41, image: "photos/chili-crisp.jpg" }
+  { id: 1, barcode: "89010001", name: "Fresh Vine-On Red Tomatoes", category: "Vegetables", weight: "1 kg", price: 4.60, stock: 24, image: "photos/fresh-crate-tomatoes.jpg" },
+  { id: 2, barcode: "89010002", name: "Organic Berry Medley", category: "Fruits", weight: "400 g", price: 4.90, stock: 12, image: "photos/prod-berries.jpg" },
+  { id: 3, barcode: "89010003", name: "Hass Avocados", category: "Fruits", weight: "Pack of 3", price: 3.95, stock: 28, image: "photos/prod-avocado.jpg" },
+  { id: 4, barcode: "89010004", name: "Bell Peppers, Herbs & Garlic", category: "Vegetables", weight: "1 bundle", price: 5.40, stock: 18, image: "photos/food-peppers-herbs.jpg" },
+  { id: 5, barcode: "89010005", name: "Raw Whole Almonds", category: "Nuts & Seeds", weight: "500 g", price: 8.90, stock: 32, image: "photos/fresh-almonds.jpg" },
+  { id: 6, barcode: "89010006", name: "Blanched Slivered Almonds", category: "Nuts & Seeds", weight: "300 g", price: 6.40, stock: 26, image: "photos/fresh-slivered-almonds.jpg" },
+  { id: 7, barcode: "89010007", name: "Shelled Walnut Halves", category: "Nuts & Seeds", weight: "400 g", price: 9.20, stock: 18, image: "photos/fresh-walnuts.jpg" },
+  { id: 8, barcode: "89010008", name: "Raw Cashew Pieces", category: "Nuts & Seeds", weight: "400 g", price: 8.50, stock: 21, image: "photos/fresh-cashews.jpg" },
+  { id: 9, barcode: "89010009", name: "Sun-Dried Golden Raisins", category: "Nuts & Seeds", weight: "500 g", price: 5.80, stock: 29, image: "photos/fresh-golden-raisins.jpg" },
+  { id: 10, barcode: "89010010", name: "Roasted Pumpkin Seeds", category: "Nuts & Seeds", weight: "350 g", price: 4.50, stock: 30, image: "photos/fresh-pumpkin-seeds.jpg" },
+  { id: 11, barcode: "89010011", name: "Golden Roasted Squash Seeds", category: "Nuts & Seeds", weight: "350 g", price: 4.80, stock: 22, image: "photos/fresh-squash-seeds.jpg" },
+  { id: 12, barcode: "89010012", name: "Black Striped Sunflower Seeds", category: "Nuts & Seeds", weight: "400 g", price: 3.90, stock: 38, image: "photos/fresh-sunflower-seeds.jpg" },
+  { id: 13, barcode: "89010013", name: "Crispy Coated Peanuts", category: "Nuts & Seeds", weight: "350 g", price: 4.40, stock: 27, image: "photos/fresh-coated-peanuts.jpg" },
+  { id: 14, barcode: "89010014", name: "Greek Yogurt, Honey & Figs", category: "Dairy", weight: "450 g", price: 6.90, stock: 15, image: "photos/food-yogurt-figs.jpg" },
+  { id: 15, barcode: "89010015", name: "Extra Virgin Olive Oil", category: "Pantry", weight: "500 ml", price: 16.50, stock: 17, image: "photos/food-olive-oil.jpg" },
+  { id: 16, barcode: "89010016", name: "Small-Batch Chili Crisp", category: "Pantry", weight: "220 ml", price: 9.40, stock: 41, image: "photos/chili-crisp.jpg" }
 ];
 
 // 2. Default Delivery Orders (for Track & Admin pages)
@@ -50,7 +53,16 @@ const defaultVehicles = [
 // Helper functions to save/load from localStorage
 function getProducts() {
   const saved = localStorage.getItem("wc1_products");
-  return saved ? JSON.parse(saved) : defaultProducts;
+  if (!saved) return defaultProducts;
+  const list = JSON.parse(saved);
+  // Ensure older saved products still get their default demo barcode
+  return list.map(function (p) {
+    if (!p.barcode) {
+      const def = defaultProducts.find(function (d) { return d.id === p.id; });
+      if (def) return Object.assign({}, p, { barcode: def.barcode });
+    }
+    return p;
+  });
 }
 
 function saveProducts(list) {
@@ -126,7 +138,7 @@ function showProducts() {
         <div class="product-info">
           <div class="product-category">${p.category}</div>
           <div class="product-name">${p.name}</div>
-          <div class="product-weight">${p.weight}</div>
+          <div class="product-weight">${p.weight}${p.barcode ? " · #" + p.barcode : ""}</div>
           <div class="product-bottom">
             <span class="price">$${Number(p.price).toFixed(2)}</span>
             <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
@@ -184,24 +196,52 @@ function removeFromCart(productId) {
   showCart();
 }
 
+function getCartSummary() {
+  const cart = getCart();
+  let subtotal = 0;
+  let itemCount = 0;
+  for (let i = 0; i < cart.length; i++) {
+    subtotal += cart[i].price * cart[i].qty;
+    itemCount += cart[i].qty;
+  }
+
+  const baseFee = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : BASE_DELIVERY_FEE;
+  const promo = typeof calculatePromo === "function"
+    ? calculatePromo(subtotal, baseFee)
+    : { code: "", discount: 0, deliveryFee: baseFee, label: "" };
+
+  const total = Math.max(0, subtotal - promo.discount + promo.deliveryFee);
+  return {
+    itemCount: itemCount,
+    subtotal: subtotal,
+    promoCode: promo.code,
+    promoLabel: promo.label,
+    discount: promo.discount,
+    deliveryFee: promo.deliveryFee,
+    total: total
+  };
+}
+
 function showCart() {
   const cartItems = document.getElementById("cartItems");
   const cartTotal = document.getElementById("cartTotal");
   const cartCount = document.getElementById("cartCount");
+  const sumSub = document.getElementById("sumSubtotal");
+  const sumDisc = document.getElementById("sumDiscount");
+  const sumDiscRow = document.getElementById("sumDiscountRow");
+  const sumDel = document.getElementById("sumDelivery");
+  const removePromoBtn = document.getElementById("removePromoBtn");
   if (!cartItems) return;
 
   const cart = getCart();
-  let total = 0;
-  let count = 0;
+  const summary = getCartSummary();
 
   if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    cartItems.innerHTML = "<p>Your cart is empty. Browse products or click <strong>Scan Barcode</strong> to add an item.</p>";
   } else {
     let html = "";
     for (let i = 0; i < cart.length; i++) {
       const item = cart[i];
-      total += item.price * item.qty;
-      count += item.qty;
       html += `
         <div class="cart-item">
           <span><strong>${item.name}</strong></span>
@@ -218,8 +258,23 @@ function showCart() {
     cartItems.innerHTML = html;
   }
 
-  if (cartTotal) cartTotal.textContent = "$" + total.toFixed(2);
-  if (cartCount) cartCount.textContent = count;
+  if (sumSub) sumSub.textContent = "$" + summary.subtotal.toFixed(2);
+  if (sumDel) {
+    sumDel.textContent = summary.deliveryFee === 0 ? (summary.subtotal === 0 ? "$0.00" : "FREE") : "$" + summary.deliveryFee.toFixed(2);
+  }
+  if (sumDiscRow && sumDisc) {
+    if (summary.promoCode) {
+      sumDiscRow.hidden = false;
+      sumDisc.textContent = summary.discount > 0
+        ? "-$" + summary.discount.toFixed(2) + " (" + summary.promoCode + ")"
+        : "FREE DELIVERY (" + summary.promoCode + ")";
+    } else {
+      sumDiscRow.hidden = true;
+    }
+  }
+  if (removePromoBtn) removePromoBtn.hidden = !summary.promoCode;
+  if (cartTotal) cartTotal.textContent = "$" + summary.total.toFixed(2);
+  if (cartCount) cartCount.textContent = summary.itemCount;
 }
 
 function checkout() {
@@ -443,6 +498,7 @@ function addProduct(event) {
   const products = getProducts();
   products.push({
     id: Date.now(),
+    barcode: "8901" + String(1000 + products.length + 1),
     name: name,
     category: category,
     weight: weight || "500 g",
@@ -761,6 +817,8 @@ document.addEventListener("DOMContentLoaded", function () {
   renderAdminOrders();
   renderCompanies();
   renderVehicles();
+  if (typeof renderOrderHistory === "function") renderOrderHistory();
+  if (typeof togglePaymentFields === "function") togglePaymentFields();
 
   const searchBox = document.getElementById("searchBox");
   if (searchBox) {
