@@ -174,6 +174,88 @@ function addToCart(productId) {
 
   saveCart(cart);
   showCart();
+  showCartToast("Added " + product.name + " to basket");
+}
+
+// Brief toast message when an item is added
+let toastTimeout = null;
+function showCartToast(message) {
+  const el = document.getElementById("cartToast");
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(function () { el.hidden = true; }, 2200);
+}
+
+// Open / close slide-over Basket Drawer
+function openBasketDrawer() {
+  const drawer = document.getElementById("basketDrawer");
+  const backdrop = document.getElementById("basketBackdrop");
+  if (drawer) drawer.hidden = false;
+  if (backdrop) backdrop.hidden = false;
+  renderBasketDrawer();
+}
+
+function closeBasketDrawer() {
+  const drawer = document.getElementById("basketDrawer");
+  const backdrop = document.getElementById("basketBackdrop");
+  if (drawer) drawer.hidden = true;
+  if (backdrop) backdrop.hidden = true;
+}
+
+function goToCheckout() {
+  closeBasketDrawer();
+  const target = document.getElementById("cartSection");
+  if (target) target.scrollIntoView({ behavior: "smooth" });
+}
+
+function renderBasketDrawer() {
+  const body = document.getElementById("drawerItems");
+  const fab = document.getElementById("basketFab");
+  const fabCount = document.getElementById("fabCount");
+  const fabTotal = document.getElementById("fabTotal");
+  const subEl = document.getElementById("drawerSubtotal");
+  const delEl = document.getElementById("drawerDelivery");
+  const totEl = document.getElementById("drawerTotal");
+
+  const cart = getCart();
+  const summary = getCartSummary();
+
+  if (fab) fab.hidden = summary.itemCount === 0;
+  if (fabCount) fabCount.textContent = summary.itemCount;
+  if (fabTotal) fabTotal.textContent = "$" + summary.total.toFixed(2);
+  if (subEl) subEl.textContent = "$" + summary.subtotal.toFixed(2);
+  if (delEl) {
+    delEl.textContent = summary.deliveryFee === 0 ? (summary.subtotal === 0 ? "$0.00" : "FREE") : "$" + summary.deliveryFee.toFixed(2);
+  }
+  if (totEl) totEl.textContent = "$" + summary.total.toFixed(2);
+
+  if (!body) return;
+  if (cart.length === 0) {
+    body.innerHTML = "<p style='color:#5c665f;margin-top:20px;'>Your basket is empty.</p>";
+    return;
+  }
+
+  let html = "";
+  for (let i = 0; i < cart.length; i++) {
+    const item = cart[i];
+    html += `
+      <div class="drawer-item">
+        <div>
+          <strong>${item.name}</strong>
+          <div style="font-size:12px;color:#5c665f;">$${Number(item.price).toFixed(2)} each</div>
+        </div>
+        <div class="drawer-item__controls">
+          <button class="filter-btn" style="padding:3px 8px;" onclick="changeCartQty(${item.id}, -1)">-</button>
+          <span>${item.qty}</span>
+          <button class="filter-btn" style="padding:3px 8px;" onclick="changeCartQty(${item.id}, 1)">+</button>
+          <button class="btn btn-danger" style="padding:4px 8px;font-size:12px;" onclick="removeFromCart(${item.id})">×</button>
+        </div>
+      </div>
+    `;
+  }
+  body.innerHTML = html;
 }
 
 function changeCartQty(productId, delta) {
@@ -275,6 +357,7 @@ function showCart() {
   if (removePromoBtn) removePromoBtn.hidden = !summary.promoCode;
   if (cartTotal) cartTotal.textContent = "$" + summary.total.toFixed(2);
   if (cartCount) cartCount.textContent = summary.itemCount;
+  renderBasketDrawer();
 }
 
 function checkout() {
