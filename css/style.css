@@ -987,18 +987,38 @@ tbody tr:hover {
 /* -------- Slide-Over Basket Drawer & Toast -------- */
 .basket-fab {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 22px;
+  bottom: 22px;
+  width: 60px;
+  height: 60px;
   background-color: var(--green);
   color: var(--white);
   border: none;
-  border-radius: 999px;
-  padding: 12px 20px;
-  font-size: 14px;
-  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(21, 58, 43, 0.28);
+  box-shadow: 0 8px 22px rgba(21, 58, 43, 0.32);
   z-index: 80;
+}
+
+.basket-fab__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--red);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--white);
 }
 
 .basket-fab:hover {
